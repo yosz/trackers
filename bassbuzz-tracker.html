@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BassBuzz: Beginner to Badass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --ink:#16161a; --red:#b11226; --red-deep:#8e0e1e;
+  --paper:#fdfcfa; --line:#e4e2dc; --line-strong:#cbc8c0;
+  --muted:#6b6a66; --faint:#9a988f;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:#f0eee8;color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;line-height:1.5;padding:32px 16px 64px;}
+.sheet{max-width:880px;margin:0 auto;background:var(--paper);border:1px solid var(--line-strong);padding:46px 52px 42px;box-shadow:0 24px 60px -28px rgba(0,0,0,.35);}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;}
+.back{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-decoration:none;}
+.back:hover{color:var(--red);}
+.crumb{font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);}
+.eyebrow{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;}
+h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(40px,8vw,70px);line-height:.94;letter-spacing:-.01em;margin:0;}
+h1 .accent{color:var(--red);font-style:italic;}
+.sub{font-size:15px;color:var(--muted);margin:16px 0 0;max-width:56ch;}
+.openlink{font-family:"Spline Sans Mono",monospace;font-size:12px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:1px;}
+.openlink:hover{color:var(--red);border-color:var(--red);}
+.progress{display:flex;align-items:baseline;gap:14px;margin-top:26px;padding:16px 20px;border:1px solid var(--line);border-left:3px solid var(--red);background:#fff;}
+.progress .count{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:600;line-height:1;white-space:nowrap;}
+.progress .count #done{color:var(--red);}
+.progress .label{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.3;}
+.bar{flex:1;height:6px;background:var(--line);margin-left:auto;min-width:110px;position:relative;overflow:hidden;}
+.bar>i{position:absolute;inset:0 100% 0 0;background:var(--red);transition:right .35s ease;}
+.stage{margin-top:38px;}
+.stage-head{display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:2px;}
+.stage-mark{font-size:22px;line-height:1;color:var(--red);font-family:"Spline Sans Mono",monospace;font-weight:600;}
+.stage-title{font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:600;}
+.stage-kicker{margin-left:auto;font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);}
+.item{display:grid;grid-template-columns:56px 1fr auto;gap:18px;padding:15px 4px 14px;border-bottom:1px solid var(--line);break-inside:avoid;page-break-inside:avoid;}
+.index{font-family:"Cormorant Garamond",serif;text-align:center;line-height:1;padding-top:3px;user-select:none;color:var(--ink);}
+.index .rank{font-size:25px;font-weight:600;display:block;}
+.index .sub2{font-size:12px;display:block;margin-top:3px;color:var(--red);}
+.badge{display:inline-block;font-family:"Spline Sans Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.06em;border:1.5px solid var(--ink);padding:5px 5px;color:var(--ink);min-width:40px;}
+.item-body .name-row{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
+.name{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;line-height:1.12;}
+.flag{font-family:"Spline Sans Mono",monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--red);padding:2px 6px;border-radius:2px;align-self:center;}
+.flag.lock{background:var(--ink);}
+.tag{font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);white-space:nowrap;}
+.desc{font-size:13px;color:var(--muted);margin:4px 0 8px;max-width:60ch;}
+.track{display:flex;flex-direction:column;align-items:flex-end;gap:9px;text-align:right;min-width:108px;}
+.check{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.check input{position:absolute;opacity:0;width:0;height:0;}
+.box{width:20px;height:20px;border:1.5px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:transparent;transition:background .15s,color .15s;}
+.check input:checked + .box{background:var(--red);border-color:var(--red);color:#fff;}
+.check input:focus-visible + .box{outline:2px solid var(--red);outline-offset:2px;}
+.check.done{color:var(--ink);}
+.date{font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.05em;color:var(--faint);}
+.date .ln{display:inline-block;width:66px;border:none;border-bottom:1px solid var(--line-strong);margin-left:6px;background:transparent;font-family:"Spline Sans Mono",monospace;font-size:10px;color:var(--ink);padding:0 2px 1px;}
+.date input.ln:focus{outline:none;border-color:var(--red);}
+.date input.ln::placeholder{color:var(--faint);}
+.foot{margin-top:40px;padding-top:22px;border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.foot h3{font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin:0 0 7px;}
+.foot p{font-size:12.5px;color:var(--muted);margin:0;}
+.colophon{margin-top:28px;font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.1em;color:var(--faint);text-align:center;}
+.colophon a{color:var(--faint);}
+@media (max-width:560px){
+  .sheet{padding:30px 20px;}
+  .item{grid-template-columns:48px 1fr;gap:13px;}
+  .track{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;padding-left:61px;margin-top:2px;}
+  .foot{grid-template-columns:1fr;gap:16px;}
+  h1{font-size:36px;}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+@media print{
+  @page{margin:14mm;}
+  body{background:#fff;padding:0;}
+  .sheet{box-shadow:none;border:none;max-width:none;padding:0;}
+  .topbar{display:none;}
+  .progress{background:transparent;}
+  .bar{display:none;}
+  .stage{margin-top:22px;}
+  .item{padding:11px 2px;}
+  .check input:checked + .box{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .link,.colophon,.openlink{color:#000;}
+}
+
+</style>
+</head>
+<body data-tracker="bassbuzz">
+<main class="sheet">
+<div class="topbar"><a class="back" href="./index.html">&larr; The Table</a><span class="crumb">Bass &middot; BassBuzz</span></div>
+<p class="eyebrow">BassBuzz &middot; bass course</p>
+<h1>Beginner to <span class="accent">Badass</span></h1>
+<p class="sub">Josh Fossgreen&rsquo;s flagship beginner method &mdash; 15 core modules plus three bonus modules. Tick a module once you&rsquo;ve cleared all its lessons.</p>
+<p style="margin-top:18px;"><a class="openlink" href="https://www.bassbuzz.com/beginner-to-badass/" target="_blank" rel="noopener">Open the course &#8599;</a></p>
+<div class="progress"><span class="count"><span id="done">0</span>&thinsp;/&thinsp;18</span><span class="label">modules<br>complete</span><span class="bar"><i id="fill"></i></span></div>
+<section class="stage"><div class="stage-head"><span class="stage-mark">01&ndash;15</span><span class="stage-title">Core Modules</span><span class="stage-kicker">the main path</span></div><div class="item"><div class="index"><span class="rank">1</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">Let's Rock</span><span class="tag">6 lessons &middot; 2h30</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div><div class="item"><div class="index"><span class="rank">2</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">Learn Your Favorite Songs</span><span class="tag">6 lessons &middot; 2h10</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div><div class="item"><div class="index"><span class="rank">3</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">Rock Solid Rhythm</span><span class="tag">5 lessons &middot; 2h00</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div><div class="item"><div class="index"><span class="rank">4</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">String Crossing Ninja</span><span class="tag">6 lessons &middot; 2h40</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div><div class="item"><div class="index"><span class="rank">5</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">Secrets of Sheet Music</span><span class="tag">6 lessons &middot; 3h00</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div><div class="item"><div class="index"><span class="rank">6</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">Badass Speed</span><span class="tag">5 lessons &middot; 2h10</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div><div class="item"><div class="index"><span class="rank">7</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">Major Scale Master</span><span class="tag">6 lessons &middot; 2h40</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div><div class="item"><div class="index"><span class="rank">8</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">Smashing Syncopation</span><span class="tag">6 lessons &middot; 2h20</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div><div class="item"><div class="index"><span class="rank">9</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">Minor Scale Master</span><span class="tag">7 lessons &middot; 3h10</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div><div class="item"><div class="index"><span class="rank">10</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">Tackling Time Signatures</span><span class="tag">6 lessons &middot; 2h50</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div><div class="item"><div class="index"><span class="rank">11</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">Bass Player Secrets</span><span class="tag">5 lessons &middot; 2h30</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div><div class="item"><div class="index"><span class="rank">12</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">Even More Secrets</span><span class="tag">6 lessons &middot; 2h50</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div><div class="item"><div class="index"><span class="rank">13</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">The Secretest Secrets</span><span class="tag">6 lessons &middot; 2h40</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div><div class="item"><div class="index"><span class="rank">14</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">Ultimate Groove Workout</span><span class="tag">5 lessons &middot; 1h50</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div><div class="item"><div class="index"><span class="rank">15</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">Jam With The Band</span><span class="tag">6 lessons &middot; 3h10</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div></section>
+<section class="stage"><div class="stage-head"><span class="stage-mark">&#9733;</span><span class="stage-title">Bonus Modules</span><span class="stage-kicker">gear, songs &amp; masterclass</span></div><div class="item"><div class="index"><span class="rank">B1</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">Gear Module</span><span class="tag">3 lessons &middot; 30 min</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div><div class="item"><div class="index"><span class="rank">B2</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">Full Songs Module</span><span class="tag">3 lessons &middot; 40 min</span></div></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div><div class="item"><div class="index"><span class="rank">B3</span><span class="sub2">&#9834;</span></div><div class="item-body"><div class="name-row"><span class="name">Masterclass Module</span><span class="flag lock">Locked</span><span class="tag">7 lessons &middot; 2h30</span></div><p class="desc">Unlocks after Module 15</p></div><div class="track"><label class="check"><input type="checkbox"><span class="box">&check;</span>Done</label><span class="date">date <input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span></div></div></section>
+<div class="foot"><div><h3>Little and often</h3><p>Short, frequent sessions beat rare marathons &mdash; consistency builds the reflex.</p></div><div><h3>Slow is smooth</h3><p>Nail the motion clean and slow first; speed is a by-product of accuracy.</p></div><div><h3>Tick as you go</h3><p>Mark a row only once it feels solid, not just attempted. Honest tracking keeps it useful.</p></div></div>
+<p class="colophon">Saved automatically in this browser &middot; <a href="#" id="reset">reset</a> &middot; part of <a href="./index.html">The Table</a></p>
+</main>
+
+<script>
+(function(){
+  var KEY='thetable:'+(document.body.getAttribute('data-tracker')||(location.pathname.split('/').pop()||'tracker'));
+  function slug(s){return (s||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+  var store={};
+  try{ store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ store={}; }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+  function today(){ var d=new Date(); return ('0'+(d.getMonth()+1)).slice(-2)+'/'+('0'+d.getDate()).slice(-2); }
+  var tracks=[].slice.call(document.querySelectorAll('.track'));
+  var done=document.getElementById('done'), fill=document.getElementById('fill');
+  var total=tracks.length;
+  function upd(){
+    var n=tracks.filter(function(t){var c=t.querySelector('input[type=checkbox]');return c&&c.checked;}).length;
+    if(done) done.textContent=n;
+    if(fill) fill.style.right=(100-(total? n/total*100:0))+'%';
+  }
+  tracks.forEach(function(t,i){
+    var row=t.closest('.item, .move');
+    var nameEl=row && row.querySelector('.name');
+    var id=slug(nameEl?nameEl.textContent:'')||('row-'+i);
+    var cb=t.querySelector('input[type=checkbox]');
+    var dt=t.querySelector('.date input');
+    var rec=store[id]||{};
+    if(cb){
+      if(rec.c){ cb.checked=true; var lb=t.querySelector('.check'); if(lb) lb.classList.add('done'); }
+      cb.addEventListener('change',function(){
+        var lb=t.querySelector('.check'); if(lb) lb.classList.toggle('done',cb.checked);
+        if(cb.checked && dt && !dt.value){ dt.value=today(); }
+        store[id]={c:cb.checked, d:dt?dt.value:''}; save(); upd();
+      });
+    }
+    if(dt){
+      if(rec.d!=null){ dt.value=rec.d; }
+      dt.addEventListener('input',function(){ store[id]={c:cb?cb.checked:false, d:dt.value}; save(); });
+    }
+  });
+  upd();
+  var rst=document.getElementById('reset');
+  if(rst){ rst.addEventListener('click',function(e){ e.preventDefault();
+    if(confirm('Clear saved progress on this tracker?')){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); }
+  }); }
+})();
+</script>
+</body>
+</html>

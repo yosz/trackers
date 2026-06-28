@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Beginner's Deck — Cardistry Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16161a;
+    --red:#b11226;
+    --paper:#fdfcfa;
+    --line:#e4e2dc;
+    --line-strong:#cbc8c0;
+    --muted:#6b6a66;
+    --faint:#9a988f;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:#f0eee8;
+    color:var(--ink);
+    font-family:"Hanken Grotesk",system-ui,sans-serif;
+    line-height:1.5;
+    padding:32px 16px 64px;
+  }
+  .sheet{
+    max-width:840px;
+    margin:0 auto;
+    background:var(--paper);
+    border:1px solid var(--line-strong);
+    padding:54px 56px 48px;
+    box-shadow:0 24px 60px -28px rgba(0,0,0,.35);
+  }
+
+  /* ---------- Masthead ---------- */
+  .eyebrow{
+    font-family:"Spline Sans Mono",monospace;
+    font-size:11px;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 14px;
+  }
+  h1{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+    font-size:clamp(44px,9vw,76px);
+    line-height:.92;
+    letter-spacing:-.01em;
+    margin:0;
+  }
+  h1 .amp{color:var(--red);font-style:italic;}
+  .sub{
+    font-size:15px;
+    color:var(--muted);
+    margin:16px 0 0;
+    max-width:50ch;
+  }
+  .pips{
+    margin-top:22px;
+    font-size:20px;
+    letter-spacing:.5em;
+    color:var(--ink);
+  }
+  .pips .r{color:var(--red);}
+
+  /* ---------- Progress ---------- */
+  .progress{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-top:26px;
+    padding:16px 20px;
+    border:1px solid var(--line);
+    border-left:3px solid var(--red);
+    background:#fff;
+  }
+  .progress .count{
+    font-family:"Cormorant Garamond",serif;
+    font-size:38px;
+    font-weight:600;
+    line-height:1;
+  }
+  .progress .count #done{color:var(--red);}
+  .progress .label{
+    font-family:"Spline Sans Mono",monospace;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .bar{
+    flex:1;
+    height:6px;
+    background:var(--line);
+    margin-left:auto;
+    min-width:120px;
+    position:relative;
+    overflow:hidden;
+  }
+  .bar > i{
+    position:absolute;inset:0 100% 0 0;
+    background:var(--red);
+    transition:right .35s ease;
+  }
+
+  /* ---------- Stage ---------- */
+  .stage{margin-top:42px;}
+  .stage-head{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:8px;
+    margin-bottom:4px;
+  }
+  .stage-suit{
+    font-size:30px;
+    line-height:1;
+  }
+  .stage-suit.black{color:var(--ink);}
+  .stage-suit.red{color:var(--red);}
+  .stage-title{
+    font-family:"Cormorant Garamond",serif;
+    font-size:27px;
+    font-weight:600;
+    letter-spacing:-.005em;
+  }
+  .stage-kicker{
+    margin-left:auto;
+    font-family:"Spline Sans Mono",monospace;
+    font-size:10.5px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--faint);
+  }
+
+  /* ---------- Move row ---------- */
+  .move{
+    display:grid;
+    grid-template-columns:46px 1fr auto;
+    gap:18px;
+    padding:18px 4px 16px;
+    border-bottom:1px solid var(--line);
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+  .index{
+    font-family:"Cormorant Garamond",serif;
+    text-align:center;
+    line-height:1;
+    padding-top:2px;
+    user-select:none;
+  }
+  .index .rank{font-size:26px;font-weight:600;display:block;}
+  .index .suit{font-size:15px;display:block;margin-top:1px;}
+  .index.black{color:var(--ink);}
+  .index.red{color:var(--red);}
+
+  .body .name-row{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .name{
+    font-family:"Cormorant Garamond",serif;
+    font-size:22px;
+    font-weight:600;
+    line-height:1.1;
+  }
+  .diff{
+    font-family:"Spline Sans Mono",monospace;
+    font-size:10px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--faint);
+    white-space:nowrap;
+  }
+  .diff b{color:var(--ink);letter-spacing:.05em;}
+  .desc{
+    font-size:13.5px;
+    color:var(--muted);
+    margin:4px 0 9px;
+    max-width:58ch;
+  }
+  .link{
+    font-family:"Spline Sans Mono",monospace;
+    font-size:11.5px;
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid var(--line-strong);
+    padding-bottom:1px;
+    word-break:break-all;
+  }
+  .link:hover{border-color:var(--red);color:var(--red);}
+  .link .src{color:var(--faint);}
+
+  /* ---------- Track controls ---------- */
+  .track{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:10px;
+    text-align:right;
+    min-width:118px;
+  }
+  .check{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    cursor:pointer;
+    font-family:"Spline Sans Mono",monospace;
+    font-size:10px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .check input{position:absolute;opacity:0;width:0;height:0;}
+  .box{
+    width:20px;height:20px;
+    border:1.5px solid var(--ink);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:14px;color:transparent;
+    transition:background .15s,color .15s;
+  }
+  .check input:checked + .box{background:var(--red);border-color:var(--red);color:#fff;}
+  .check input:focus-visible + .box{outline:2px solid var(--red);outline-offset:2px;}
+  .check.done{color:var(--ink);}
+  .date{
+    font-family:"Spline Sans Mono",monospace;
+    font-size:10px;
+    letter-spacing:.08em;
+    color:var(--faint);
+  }
+  .date .ln{display:inline-block;width:70px;border:none;border-bottom:1px solid var(--line-strong);margin-left:6px;background:transparent;font-family:"Spline Sans Mono",monospace;font-size:10px;color:var(--ink);padding:0 2px 1px;}.date input.ln:focus{outline:none;border-color:var(--red);}.date input.ln::placeholder{color:var(--faint);}
+
+  /* ---------- Footer ---------- */
+  .foot{
+    margin-top:44px;
+    padding-top:22px;
+    border-top:2px solid var(--ink);
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .foot h3{
+    font-family:"Spline Sans Mono",monospace;
+    font-size:10px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--red);
+    margin:0 0 7px;
+  }
+  .foot p{font-size:12.5px;color:var(--muted);margin:0;}
+  .colophon{
+    margin-top:30px;
+    font-family:"Spline Sans Mono",monospace;
+    font-size:10px;
+    letter-spacing:.1em;
+    color:var(--faint);
+    text-align:center;
+  }
+  .colophon a{color:var(--faint);}
+
+  @media (max-width:560px){
+    .sheet{padding:34px 22px;}
+    .move{grid-template-columns:38px 1fr;gap:14px;}
+    .track{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:flex-start;gap:20px;margin-top:4px;padding-left:52px;}
+    .foot{grid-template-columns:1fr;gap:16px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+  }
+
+  /* ---------- Print ---------- */
+  @media print{
+    @page{margin:14mm;}
+    body{background:#fff;padding:0;}
+    .sheet{box-shadow:none;border:none;max-width:none;padding:0;}
+    .progress{background:transparent;}
+    .bar{display:none;}
+    .stage{margin-top:26px;}
+    .move{padding:12px 2px;}
+    .check input:checked + .box{
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    }
+    .link{color:#000;}
+    .colophon{color:#000;}
+  }
+</style>
+</head>
+<body data-tracker="cardistry">
+<main class="sheet">
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;font-family:'Spline Sans Mono',monospace;">
+    <a href="./index.html" style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6b6a66;text-decoration:none;">&larr; The Table</a>
+    <span style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#9a988f;">Cardistry &middot; The Beginner's Deck</span>
+  </div>
+
+  <p class="eyebrow">A 16-move progression · total beginner → first showpiece</p>
+  <h1>The Beginner's&nbsp;<span class="amp">Deck</span></h1>
+  <p class="sub">A cardistry practice tracker. Sixteen moves, four stages, no shortcuts. Each stage is a suit — work your way down and tick them off. Cardistry lives in motion, so the page only points the way; the videos are where the move actually clicks.</p>
+  <div class="pips"><span>&spades;</span> <span class="r">&hearts;</span> <span class="r">&diams;</span> <span>&clubs;</span></div>
+
+  <div class="progress">
+    <span class="count"><span id="done">0</span>&thinsp;/&thinsp;16</span>
+    <span class="label">moves<br>learned</span>
+    <span class="bar"><i id="fill"></i></span>
+  </div>
+
+  <!-- STAGE 1 -->
+  <section class="stage">
+    <div class="stage-head">
+      <span class="stage-suit black">&spades;</span>
+      <span class="stage-title">Stage One — Foundations</span>
+      <span class="stage-kicker">grip + first cuts</span>
+    </div>
+
+    <div class="move">
+      <div class="index black"><span class="rank">A</span><span class="suit">&spades;</span></div>
+      <div class="body">
+        <div class="name-row"><span class="name">Basic Grips</span><span class="diff">DIFFICULTY <b>●○○</b></span></div>
+        <p class="desc">The handful of ways to hold a deck — dealer's, biddle, mechanic's. Every move below assumes these.</p>
+        <a class="link" href="https://youtu.be/e8PAMLgLcfY" target="_blank" rel="noopener">youtu.be/e8PAMLgLcfY <span class="src">· School of Cardistry</span></a>
+      </div>
+      <div class="track">
+        <label class="check"><input type="checkbox"><span class="box">&check;</span>Learned</label>
+        <span class="date">date<input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="index black"><span class="rank">2</span><span class="suit">&spades;</span></div>
+      <div class="body">
+        <div class="name-row"><span class="name">Riffle Shuffle</span><span class="diff">DIFFICULTY <b>●○○</b></span></div>
+        <p class="desc">A control-building shuffle that also breaks in a stiff new deck.</p>
+        <a class="link" href="https://youtu.be/f6ZD1lDbW3M" target="_blank" rel="noopener">youtu.be/f6ZD1lDbW3M <span class="src">· School of Cardistry</span></a>
+      </div>
+      <div class="track">
+        <label class="check"><input type="checkbox"><span class="box">&check;</span>Learned</label>
+        <span class="date">date<input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="index black"><span class="rank">3</span><span class="suit">&spades;</span></div>
+      <div class="body">
+        <div class="name-row"><span class="name">Charlier Cut</span><span class="diff">DIFFICULTY <b>●●○</b></span></div>
+        <p class="desc">The staple one-handed cut — the bottom half pivots up and over on your index finger. Get it clean; dozens of moves build on it.</p>
+        <a class="link" href="https://youtu.be/YdBdW0OlLpQ" target="_blank" rel="noopener">youtu.be/YdBdW0OlLpQ <span class="src">· School of Cardistry</span></a>
+      </div>
+      <div class="track">
+        <label class="check"><input type="checkbox"><span class="box">&check;</span>Learned</label>
+        <span class="date">date<input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="index black"><span class="rank">4</span><span class="suit">&spades;</span></div>
+      <div class="body">
+        <div class="name-row"><span class="name">Swing Cut</span><span class="diff">DIFFICULTY <b>●○○</b></span></div>
+        <p class="desc">A basic two-handed cut and your first way to make a packet.</p>
+        <a class="link" href="https://youtu.be/Rn5lmEQej_k" target="_blank" rel="noopener">youtu.be/Rn5lmEQej_k <span class="src">· School of Cardistry</span></a>
+      </div>
+      <div class="track">
+        <label class="check"><input type="checkbox"><span class="box">&check;</span>Learned</label>
+        <span class="date">date<input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="index black"><span class="rank">5</span><span class="suit">&spades;</span></div>
+      <div class="body">
+        <div class="name-row"><span class="name">Swivel Cut</span><span class="diff">DIFFICULTY <b>●●○</b></span></div>
+        <p class="desc">Another packet-maker, this time with a touch of rotation.</p>
+        <a class="link" href="https://sites.google.com/view/cardistryhub/beginners-guide/beginner-move-list" target="_blank" rel="noopener">cardistryhub · beginner-move-list <span class="src">· tutorial list</span></a>
+      </div>
+      <div class="track">
+        <label class="check"><input type="checkbox"><span class="box">&check;</span>Learned</label>
+        <span class="date">date<input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 2 -->
+  <section class="stage">
+    <div class="stage-head">
+      <span class="stage-suit red">&hearts;</span>
+      <span class="stage-title">Stage Two — Flow</span>
+      <span class="stage-kicker">motion + streams</span>
+    </div>
+
+    <div class="move">
+      <div class="index red"><span class="rank">A</span><span class="suit">&hearts;</span></div>
+      <div class="body">
+        <div class="name-row"><span class="name">Revolution Cut</span><span class="diff">DIFFICULTY <b>●●○</b></span></div>
+        <p class="desc">A harder Charlier that revolves a packet right around the deck.</p>
+        <a class="link" href="https://youtu.be/2_KndJznY5A" target="_blank" rel="noopener">youtu.be/2_KndJznY5A <span class="src">· Dealersgrip</span></a>
+      </div>
+      <div class="track">
+        <label class="check"><input type="checkbox"><span class="box">&check;</span>Learned</label>
+        <span class="date">date<input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="index red"><span class="rank">2</span><span class="suit">&hearts;</span></div>
+      <div class="body">
+        <div class="name-row"><span class="name">Spring</span><span class="diff">DIFFICULTY <b>●●●</b></span></div>
+        <p class="desc">An arc of cards shot from one hand to the other. Iconic, and humbling — expect to chase cards across the floor for a while.</p>
+        <a class="link" href="https://youtu.be/XLRxqR9Oe8s" target="_blank" rel="noopener">youtu.be/XLRxqR9Oe8s <span class="src">· Fontaine</span></a>
+      </div>
+      <div class="track">
+        <label class="check"><input type="checkbox"><span class="box">&check;</span>Learned</label>
+        <span class="date">date<input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="index red"><span class="rank">3</span><span class="suit">&hearts;</span></div>
+      <div class="body">
+        <div class="name-row"><span class="name">Dribble</span><span class="diff">DIFFICULTY <b>●●○</b></span></div>
+        <p class="desc">A smooth, controlled stream of dropping cards. Pairs naturally with the spring.</p>
+        <a class="link" href="https://youtu.be/OhpGcjCzL5g" target="_blank" rel="noopener">youtu.be/OhpGcjCzL5g <span class="src">· School of Cardistry</span></a>
+      </div>
+      <div class="track">
+        <label class="check"><input type="checkbox"><span class="box">&check;</span>Learned</label>
+        <span class="date">date<input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 3 -->
+  <section class="stage">
+    <div class="stage-head">
+      <span class="stage-suit red">&diams;</span>
+      <span class="stage-title">Stage Three — Displays</span>
+      <span class="stage-kicker">fans + spreads</span>
+    </div>
+
+    <div class="move">
+      <div class="index red"><span class="rank">A</span><span class="suit">&diams;</span></div>
+      <div class="body">
+        <div class="name-row"><span class="name">Thumb Fan</span><span class="diff">DIFFICULTY <b>●●○</b></span></div>
+        <p class="desc">Your first circular display. Trains the even finger pressure every later fan needs.</p>
+        <a class="link" href="https://youtu.be/1-7JE3-uiFM" target="_blank" rel="noopener">youtu.be/1-7JE3-uiFM <span class="src">· Fontaine</span></a>
+      </div>
+      <div class="track">
+        <label class="check"><input type="checkbox"><span class="box">&check;</span>Learned</label>
+        <span class="date">date<input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="index red"><span class="rank">2</span><span class="suit">&diams;</span></div>
+      <div class="body">
+        <div class="name-row"><span class="name">Smear Fan</span><span class="diff">DIFFICULTY <b>●●○</b></span></div>
+        <p class="desc">A simple one-handed fan — quick to learn, great-looking.</p>
+        <a class="link" href="https://youtu.be/8MF9m9A_Cpg" target="_blank" rel="noopener">youtu.be/8MF9m9A_Cpg <span class="src">· School of Cardistry</span></a>
+      </div>
+      <div class="track">
+        <label class="check"><input type="checkbox"><span class="box">&check;</span>Learned</label>
+        <span class="date">date<input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="index red"><span class="rank">3</span><span class="suit">&diams;</span></div>
+      <div class="body">
+        <div class="name-row"><span class="name">Ribbon Spread</span><span class="diff">DIFFICULTY <b>●○○</b></span></div>
+        <p class="desc">An even line of cards across the table, finished with a turnover.</p>
+        <a class="link" href="https://youtu.be/0gGONQKuM5s" target="_blank" rel="noopener">youtu.be/0gGONQKuM5s <span class="src">· School of Cardistry</span></a>
+      </div>
+      <div class="track">
+        <label class="check"><input type="checkbox"><span class="box">&check;</span>Learned</label>
+        <span class="date">date<input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 4 -->
+  <section class="stage">
+    <div class="stage-head">
+      <span class="stage-suit black">&clubs;</span>
+      <span class="stage-title">Stage Four — Stepping Up</span>
+      <span class="stage-kicker">aerials + the milestone cut</span>
+    </div>
+
+    <div class="move">
+      <div class="index black"><span class="rank">A</span><span class="suit">&clubs;</span></div>
+      <div class="body">
+        <div class="name-row"><span class="name">Scissor Cut</span><span class="diff">DIFFICULTY <b>●●○</b></span></div>
+        <p class="desc">A cut that moves packets length-wise — new grip mechanics to add to the toolkit.</p>
+        <a class="link" href="https://youtu.be/z9YkyM0hG3M" target="_blank" rel="noopener">youtu.be/z9YkyM0hG3M <span class="src">· Lotus in Hand</span></a>
+      </div>
+      <div class="track">
+        <label class="check"><input type="checkbox"><span class="box">&check;</span>Learned</label>
+        <span class="date">date<input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="index black"><span class="rank">2</span><span class="suit">&clubs;</span></div>
+      <div class="body">
+        <div class="name-row"><span class="name">Hot Shot Cut</span><span class="diff">DIFFICULTY <b>●●●</b></span></div>
+        <p class="desc">A single card flicked spinning into the air — your first aerial.</p>
+        <a class="link" href="https://youtu.be/J5zyMSEvNv4" target="_blank" rel="noopener">youtu.be/J5zyMSEvNv4 <span class="src">· Rise Magic</span></a>
+      </div>
+      <div class="track">
+        <label class="check"><input type="checkbox"><span class="box">&check;</span>Learned</label>
+        <span class="date">date<input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="index black"><span class="rank">3</span><span class="suit">&clubs;</span></div>
+      <div class="body">
+        <div class="name-row"><span class="name">Five Faces of Sybil</span><span class="diff">DIFFICULTY <b>●●●</b></span></div>
+        <p class="desc">The big one. A multi-packet two-handed cut and display, and the launchpad for most advanced material.</p>
+        <a class="link" href="https://youtu.be/JHQ1ToMV4Ro" target="_blank" rel="noopener">youtu.be/JHQ1ToMV4Ro <span class="src">· School of Cardistry</span></a>
+      </div>
+      <div class="track">
+        <label class="check"><input type="checkbox"><span class="box">&check;</span>Learned</label>
+        <span class="date">date<input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="index black"><span class="rank">4</span><span class="suit">&clubs;</span></div>
+      <div class="body">
+        <div class="name-row"><span class="name">WERM</span><span class="diff">DIFFICULTY <b>●●●</b></span></div>
+        <p class="desc">Another classic two-handed display, taught by its creator Dave Buck.</p>
+        <a class="link" href="https://sites.google.com/view/cardistryhub/beginners-guide/beginner-move-list" target="_blank" rel="noopener">cardistryhub · beginner-move-list <span class="src">· tutorial list</span></a>
+      </div>
+      <div class="track">
+        <label class="check"><input type="checkbox"><span class="box">&check;</span>Learned</label>
+        <span class="date">date<input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span>
+      </div>
+    </div>
+
+    <div class="move">
+      <div class="index black"><span class="rank">5</span><span class="suit">&clubs;</span></div>
+      <div class="body">
+        <div class="name-row"><span class="name">Faro Shuffle</span><span class="diff">DIFFICULTY <b>●●●</b></span></div>
+        <p class="desc">An interlacing shuffle that underpins many later moves. Fiddly, but worth it.</p>
+        <a class="link" href="https://youtu.be/T0yO2n8x_DI" target="_blank" rel="noopener">youtu.be/T0yO2n8x_DI <span class="src">· School of Cardistry</span></a>
+      </div>
+      <div class="track">
+        <label class="check"><input type="checkbox"><span class="box">&check;</span>Learned</label>
+        <span class="date">date<input class="ln" type="text" inputmode="numeric" placeholder="--/--" aria-label="date"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="foot">
+    <div>
+      <h3>Reps over hours</h3>
+      <p>15–20 focused minutes a day beats a rare marathon. Muscle memory is built in small, frequent doses.</p>
+    </div>
+    <div>
+      <h3>Loose hands</h3>
+      <p>Tight grips cause stiffness and fatigue. Hold the deck relaxed; control comes from precision, not force.</p>
+    </div>
+    <div>
+      <h3>Clean before fast</h3>
+      <p>Speed is a byproduct of accuracy. Nail the motion slowly first — pace takes care of itself.</p>
+    </div>
+  </div>
+
+  <p class="colophon">Saved automatically in this browser &middot; <a href="#" id="reset">reset</a></p>
+  <p class="colophon">Master reference &amp; alternate tutorials · <a href="https://sites.google.com/view/cardistryhub/beginners-guide/beginner-move-list" target="_blank" rel="noopener">Cardistry Hub — Beginner Move List</a></p>
+
+</main>
+
+<script>
+(function(){
+  var KEY='thetable:'+(document.body.getAttribute('data-tracker')||(location.pathname.split('/').pop()||'tracker'));
+  function slug(s){return (s||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+  var store={};
+  try{ store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ store={}; }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+  function today(){ var d=new Date(); return ('0'+(d.getMonth()+1)).slice(-2)+'/'+('0'+d.getDate()).slice(-2); }
+  var tracks=[].slice.call(document.querySelectorAll('.track'));
+  var done=document.getElementById('done'), fill=document.getElementById('fill');
+  var total=tracks.length;
+  function upd(){
+    var n=tracks.filter(function(t){var c=t.querySelector('input[type=checkbox]');return c&&c.checked;}).length;
+    if(done) done.textContent=n;
+    if(fill) fill.style.right=(100-(total? n/total*100:0))+'%';
+  }
+  tracks.forEach(function(t,i){
+    var row=t.closest('.item, .move');
+    var nameEl=row && row.querySelector('.name');
+    var id=slug(nameEl?nameEl.textContent:'')||('row-'+i);
+    var cb=t.querySelector('input[type=checkbox]');
+    var dt=t.querySelector('.date input');
+    var rec=store[id]||{};
+    if(cb){
+      if(rec.c){ cb.checked=true; var lb=t.querySelector('.check'); if(lb) lb.classList.add('done'); }
+      cb.addEventListener('change',function(){
+        var lb=t.querySelector('.check'); if(lb) lb.classList.toggle('done',cb.checked);
+        if(cb.checked && dt && !dt.value){ dt.value=today(); }
+        store[id]={c:cb.checked, d:dt?dt.value:''}; save(); upd();
+      });
+    }
+    if(dt){
+      if(rec.d!=null){ dt.value=rec.d; }
+      dt.addEventListener('input',function(){ store[id]={c:cb?cb.checked:false, d:dt.value}; save(); });
+    }
+  });
+  upd();
+  var rst=document.getElementById('reset');
+  if(rst){ rst.addEventListener('click',function(e){ e.preventDefault();
+    if(confirm('Clear saved progress on this tracker?')){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); }
+  }); }
+})();
+</script>
+</body>
+</html>

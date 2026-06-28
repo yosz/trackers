@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --ink:#16161a; --red:#b11226; --red-deep:#8e0e1e;
+  --paper:#fdfcfa; --line:#e4e2dc; --line-strong:#cbc8c0;
+  --muted:#6b6a66; --faint:#9a988f;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:#f0eee8;color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;line-height:1.5;padding:32px 16px 64px;}
+.sheet{max-width:880px;margin:0 auto;background:var(--paper);border:1px solid var(--line-strong);padding:46px 52px 42px;box-shadow:0 24px 60px -28px rgba(0,0,0,.35);}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;}
+.back{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-decoration:none;}
+.back:hover{color:var(--red);}
+.crumb{font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);}
+.eyebrow{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;}
+h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(40px,8vw,70px);line-height:.94;letter-spacing:-.01em;margin:0;}
+h1 .accent{color:var(--red);font-style:italic;}
+.sub{font-size:15px;color:var(--muted);margin:16px 0 0;max-width:56ch;}
+.openlink{font-family:"Spline Sans Mono",monospace;font-size:12px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:1px;}
+.openlink:hover{color:var(--red);border-color:var(--red);}
+.progress{display:flex;align-items:baseline;gap:14px;margin-top:26px;padding:16px 20px;border:1px solid var(--line);border-left:3px solid var(--red);background:#fff;}
+.progress .count{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:600;line-height:1;white-space:nowrap;}
+.progress .count #done{color:var(--red);}
+.progress .label{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.3;}
+.bar{flex:1;height:6px;background:var(--line);margin-left:auto;min-width:110px;position:relative;overflow:hidden;}
+.bar>i{position:absolute;inset:0 100% 0 0;background:var(--red);transition:right .35s ease;}
+.stage{margin-top:38px;}
+.stage-head{display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:2px;}
+.stage-mark{font-size:22px;line-height:1;color:var(--red);font-family:"Spline Sans Mono",monospace;font-weight:600;}
+.stage-title{font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:600;}
+.stage-kicker{margin-left:auto;font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);}
+.item{display:grid;grid-template-columns:56px 1fr auto;gap:18px;padding:15px 4px 14px;border-bottom:1px solid var(--line);break-inside:avoid;page-break-inside:avoid;}
+.index{font-family:"Cormorant Garamond",serif;text-align:center;line-height:1;padding-top:3px;user-select:none;color:var(--ink);}
+.index .rank{font-size:25px;font-weight:600;display:block;}
+.index .sub2{font-size:12px;display:block;margin-top:3px;color:var(--red);}
+.badge{display:inline-block;font-family:"Spline Sans Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.06em;border:1.5px solid var(--ink);padding:5px 5px;color:var(--ink);min-width:40px;}
+.item-body .name-row{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
+.name{font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;line-height:1.12;}
+.flag{font-family:"Spline Sans Mono",monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--red);padding:2px 6px;border-radius:2px;align-self:center;}
+.flag.lock{background:var(--ink);}
+.tag{font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);white-space:nowrap;}
+.desc{font-size:13px;color:var(--muted);margin:4px 0 8px;max-width:60ch;}
+.track{display:flex;flex-direction:column;align-items:flex-end;gap:9px;text-align:right;min-width:108px;}
+.check{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.check input{position:absolute;opacity:0;width:0;height:0;}
+.box{width:20px;height:20px;border:1.5px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:transparent;transition:background .15s,color .15s;}
+.check input:checked + .box{background:var(--red);border-color:var(--red);color:#fff;}
+.check input:focus-visible + .box{outline:2px solid var(--red);outline-offset:2px;}
+.check.done{color:var(--ink);}
+.date{font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.05em;color:var(--faint);}
+.date .ln{display:inline-block;width:66px;border:none;border-bottom:1px solid var(--line-strong);margin-left:6px;background:transparent;font-family:"Spline Sans Mono",monospace;font-size:10px;color:var(--ink);padding:0 2px 1px;}
+.date input.ln:focus{outline:none;border-color:var(--red);}
+.date input.ln::placeholder{color:var(--faint);}
+.foot{margin-top:40px;padding-top:22px;border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.foot h3{font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin:0 0 7px;}
+.foot p{font-size:12.5px;color:var(--muted);margin:0;}
+.colophon{margin-top:28px;font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.1em;color:var(--faint);text-align:center;}
+.colophon a{color:var(--faint);}
+@media (max-width:560px){
+  .sheet{padding:30px 20px;}
+  .item{grid-template-columns:48px 1fr;gap:13px;}
+  .track{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;padding-left:61px;margin-top:2px;}
+  .foot{grid-template-columns:1fr;gap:16px;}
+  h1{font-size:36px;}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+@media print{
+  @page{margin:14mm;}
+  body{background:#fff;padding:0;}
+  .sheet{box-shadow:none;border:none;max-width:none;padding:0;}
+  .topbar{display:none;}
+  .progress{background:transparent;}
+  .bar{display:none;}
+  .stage{margin-top:22px;}
+  .item{padding:11px 2px;}
+  .check input:checked + .box{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .link,.colophon,.openlink{color:#000;}
+}
+
+.lede{font-size:15px;color:var(--muted);margin:16px 0 0;max-width:54ch;}
+.rule{display:flex;align-items:center;gap:16px;margin:30px 0 2px;}
+.rule .pips{font-size:18px;letter-spacing:.45em;color:var(--ink);}
+.rule .pips .r{color:var(--red);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(244px,1fr));gap:18px;margin-top:24px;}
+.card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line-strong);text-decoration:none;color:inherit;padding:20px 20px 18px;min-height:202px;transition:transform .18s ease,box-shadow .18s ease;}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(0,0,0,.42);}
+.card:focus-visible{outline:2.5px solid var(--red);outline-offset:3px;}
+.card .corner{position:absolute;top:13px;right:15px;font-family:"Cormorant Garamond",serif;font-size:17px;color:var(--red);letter-spacing:.12em;}
+.card .kind{font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin:0 0 11px;}
+.card h2{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;line-height:1.04;margin:0 0 8px;}
+.card p{font-size:13px;color:var(--muted);margin:0;}
+.card .meta{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.1em;color:var(--faint);}
+.card .go{color:var(--ink);}
+.card:hover .go{color:var(--red);}
+.section-label{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:38px 0 0;}
+.section-label span{color:var(--faint);}
+.dot{color:var(--red);}
+@media (max-width:480px){body{padding:36px 16px 56px;}.grid{grid-template-columns:1fr;}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+
+</style>
+</head>
+<body>
+<main class="sheet">
+<p class="eyebrow">Personal practice trackers</p>
+<h1>The Table<span class="dot">.</span></h1>
+<p class="lede">A small deck of self-contained trackers and references. Pick one to open it &mdash; tick through on any device, or print it for the desk.</p>
+<div class="rule"><span class="pips">&spades; <span class="r">&hearts;</span> <span class="r">&diams;</span> &clubs;</span></div>
+<div class="grid">
+<a class="card" href="./cardistry-tracker.html"><div class="corner">&spades;</div><p class="kind">Skill ladder</p><h2>The Beginner&rsquo;s Deck</h2><p>Cardistry from first grip to your first showpiece cut.</p><div class="meta"><span>16 moves &middot; 4 stages</span><span class="go">Open &rarr;</span></div></a><a class="card" href="./music-theory.html"><div class="corner">&#9834;</div><p class="kind">Reference card</p><h2>Music Theory</h2><p>Fretboard, circle of fifths, scales &amp; chords at a glance.</p><div class="meta"><span>1-page reference</span><span class="go">Open &rarr;</span></div></a><a class="card" href="./gunpla-tracker.html"><div class="corner">&#9826;</div><p class="kind">Build queue</p><h2>The Build Queue</h2><p>Every unbuilt Gunpla kit on the shelf, sorted by grade.</p><div class="meta"><span>13 kits</span><span class="go">Open &rarr;</span></div></a></div>
+<p class="section-label">Bass <span>&middot; Charles Berthoud &amp; friends</span></p>
+<div class="grid">
+<a class="card" href="./bassbuzz-tracker.html"><div class="corner">&#9837;</div><p class="kind">Course</p><h2>Beginner to Badass</h2><p>BassBuzz&rsquo;s flagship beginner method, module by module.</p><div class="meta"><span>18 modules</span><span class="go">Open &rarr;</span></div></a><a class="card" href="./30-day-bassist-tracker.html"><div class="corner">&#9837;</div><p class="kind">Course</p><h2>30-Day Bassist</h2><p>Berthoud&rsquo;s ten-lesson beginner run, plus a slap bonus.</p><div class="meta"><span>10 + bonus</span><span class="go">Open &rarr;</span></div></a><a class="card" href="./slap-blueprint-tracker.html"><div class="corner">&#9837;</div><p class="kind">Course</p><h2>Slap Bass Blueprint</h2><p>The complete slap method, slaps through double-pops.</p><div class="meta"><span>11 lessons</span><span class="go">Open &rarr;</span></div></a><a class="card" href="./mastering-the-masters-tracker.html"><div class="corner">&#9837;</div><p class="kind">Course</p><h2>Mastering the Masters</h2><p>Eleven legendary bassists, one signature style each.</p><div class="meta"><span>11 players</span><span class="go">Open &rarr;</span></div></a></div>
+<p class="colophon">Self-contained HTML &middot; hosted on GitHub Pages &middot; update by pushing to <span style="color:var(--ink)">main</span></p>
+</main>
+</body>
+</html>
